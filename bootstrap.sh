@@ -12,6 +12,8 @@
 #      README.md for why).
 #   4. Installs VS Code extensions from scripts/vscode-extensions.txt, if the
 #      `code` CLI is present.
+#   5. Checks whether the homelab (elite-pve / K3s cluster) is reachable, and
+#      explains the known gotcha if not — see the note above the check itself.
 set -euo pipefail
 
 # `builtin cd` throughout — never plain `cd` — since a caller's shell rc file
@@ -83,6 +85,33 @@ if command -v code >/dev/null 2>&1; then
   ./scripts/install-vscode-extensions.sh
 else
   echo "  code CLI not found — install VS Code first, then run scripts/install-vscode-extensions.sh"
+fi
+
+echo "==> Checking homelab reachability (elite-pve / K3s cluster)"
+# UniFi Zone-Based Firewall note: this machine's network needs to be in the
+# "Secure Zone" (specifically the "Home" network within it) for the
+# "ALLOW Home to K3s" rule to apply — that rule is what permits SSH (22) and
+# the K3s API (6443) from here into the "Lab" zone (192.168.30.0/24). Without
+# it, SSH/kubectl to elite-pve or the K3s nodes will hang (not refuse —
+# hang), which looks like a routing problem but is the firewall silently
+# dropping the traffic. If this check fails on a genuinely new
+# machine/network, that firewall rule (UniFi -> Firewall & Security ->
+# Zone-Based Firewall) is the first thing to check, not the Mac's own routing
+# table. Fixed once already, 2026-08-30, after two silent-failure mistakes in
+# the rule itself (Auto Allow Return Traffic unchecked; both a
+# "Match Opposite Port" and a "Match Opposite" protocol toggle checked,
+# inverting the match) — see notes/Deploy K3s Kubernetes Cluster — How-To
+# Guide.md and the atomic note Cross-VLAN-Firewall-Rules-Need-Source-Port-Any
+# in the vault for the full story.
+#
+# Ping is NOT a valid test here — ICMP is blocked by deliberate network
+# config, unrelated to this firewall rule. Use a TCP check instead.
+if command -v nc >/dev/null 2>&1 && nc -z -w3 192.168.30.50 22 >/dev/null 2>&1; then
+  echo "  elite-pve reachable."
+else
+  echo "  elite-pve NOT reachable on SSH (192.168.30.50:22) within 3s."
+  echo "  If this machine should have homelab access, check the UniFi Zone-Based"
+  echo "  Firewall rule described above before assuming a routing problem."
 fi
 
 echo "==> Done. Open a new shell (or 'source ~/.bash_profile') to pick up PATH changes."
