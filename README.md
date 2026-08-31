@@ -20,4 +20,6 @@ stow <package>      # e.g. stow nvim
 
   After stowing, run `scripts/install-vscode-extensions.sh` to install every extension listed in `scripts/vscode-extensions.txt` (currently 21 — vscode-neovim, GitLens, Terraform, Docker/Containers, Kubernetes Tools, Python+Pylance+debugpy, Remote-SSH/Containers, YAML (Red Hat), Gruvbox/Material Icon themes, Jupyter, bash-debug, Code Runner).
 
-More packages (`bash/`, `tmux/`) planned — see the dotfiles portability project in my notes.
+- **`bash/`** — `.bash_profile`, `.bashrc`, `.config/.bashrc` (`~/`). Preserves the existing two-hop structure: `.bash_profile` sources `~/.bashrc`, which is itself a symlink to `.config/.bashrc` (the real content — pyenv, starship prompt, 1Password completion, aliases). The `.bashrc` symlink is stowed as part of the package, not left as manual local state, so `stow bash` reproduces the full chain on a fresh machine. `.bash_profile` also carries the `node`/`npm` `PATH` export (see the `nvim/` prerequisite above) and the Docker CLI + 1Password SSH agent setup.
+
+More packages (`tmux/`) planned — see the dotfiles portability project in my notes.
