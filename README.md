@@ -4,8 +4,18 @@ Personal config, managed with [GNU Stow](https://www.gnu.org/software/stow/). On
 
 ## Usage
 
+**Fresh machine, one command** (after installing [Homebrew](https://brew.sh) yourself — bootstrapping that is left out deliberately, since it touches Xcode Command Line Tools):
+
 ```bash
-brew install stow
+git clone https://github.com/marcus-singleton/dotfiles.git ~/dotfiles
+~/dotfiles/bootstrap.sh
+```
+
+Installs GNU Stow, stows all 4 packages, sets up node (brew on Apple Silicon; the official nodejs.org tarball on Intel, checksum-verified — see the `nvim/` note below for why), and installs VS Code extensions if `code` is on `PATH`.
+
+**One package at a time:**
+
+```bash
 cd ~/dotfiles
 stow <package>      # e.g. stow nvim
 ```
@@ -23,5 +33,3 @@ stow <package>      # e.g. stow nvim
 - **`bash/`** — `.bash_profile`, `.bashrc`, `.config/.bashrc` (`~/`). Preserves the existing two-hop structure: `.bash_profile` sources `~/.bashrc`, which is itself a symlink to `.config/.bashrc` (the real content — pyenv, starship prompt, 1Password completion, aliases). The `.bashrc` symlink is stowed as part of the package, not left as manual local state, so `stow bash` reproduces the full chain on a fresh machine. `.bash_profile` also carries the `node`/`npm` `PATH` export (see the `nvim/` prerequisite above) and the Docker CLI + 1Password SSH agent setup.
 
 - **`tmux/`** — `tmux.conf` (`~/.config/tmux/`, XDG path — not `~/.tmux.conf`). Built-ins only, deliberately no plugin manager (no TPM/resurrect/etc — kept frictionless for SSH work onto other hosts). Gruvbox theme matching Alacritty, vi copy-mode, smart pane switching that forwards `<C-h/j/k/l>` into Neovim's native window mappings when the active pane is running it, `set-clipboard on` (OSC 52 — works both locally and forwarded through SSH to a remote tmux session, unlike a local `pbcopy` pipe would).
-
-Bootstrap script covering all 4 packages together still open — see the dotfiles portability project in my notes.
