@@ -1,0 +1,19 @@
+{
+    "editor.fontSize": 14,
+    "workbench.colorTheme": "Gruvbox Dark Hard",
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.activityBar.location": "hidden",
+    "window.commandCenter": false,
+    "chat.commandCenter.enabled": false,
+    "editor.minimap.enabled": false,
+    "breadcrumbs.enabled": false,
+    "terminal.integrated.fontSize": 16,
+    "terminal.integrated.mouseWheelZoom": true,
+    "terminal.integrated.fontLigatures.enabled": true,
+    "editor.fontFamily": "JetBrainsMono Nerd Font",
+    "terminal.integrated.defaultProfile.osx": "bash",
+    "terminal.integrated.suggest.enabled": true,
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    }
+}

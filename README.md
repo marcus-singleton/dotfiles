@@ -16,4 +16,8 @@ stow <package>      # e.g. stow nvim
 
   **Prerequisite:** a working `node`/`npm` — several Mason packages install via npm. On an Intel Mac, `brew install node` has no bottle and falls back to an hours-long source build; install the official tarball from [nodejs.org](https://nodejs.org/) instead and add it to `PATH` (see the note at the top of `~/.bash_profile`).
 
-More packages (`bash/`, `vscode/`, `tmux/`) planned — see the dotfiles portability project in my notes.
+- **`vscode/`** — `settings.json` + `keybindings.json` (`~/Library/Application Support/Code/User/`). Gruvbox theme, `vscode-neovim` affinity setting, `bash` as the default integrated-terminal profile. Only these two files are stowed — everything else in `Code/User/` (extension state, workspace storage, snippets) stays untracked local state, not symlinked.
+
+  After stowing, run `scripts/install-vscode-extensions.sh` to install every extension listed in `scripts/vscode-extensions.txt` (currently 21 — vscode-neovim, GitLens, Terraform, Docker/Containers, Kubernetes Tools, Python+Pylance+debugpy, Remote-SSH/Containers, YAML (Red Hat), Gruvbox/Material Icon themes, Jupyter, bash-debug, Code Runner).
+
+More packages (`bash/`, `tmux/`) planned — see the dotfiles portability project in my notes.
