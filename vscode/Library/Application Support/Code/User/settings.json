@@ -17,5 +17,6 @@
         "asvetliakov.vscode-neovim": 1
     },
     "code-runner.saveFileBeforeRun": true,
-    "code-runner.runInTerminal": true
+    "code-runner.runInTerminal": true,
+    "python.analysis.inlayHints.callArgumentNames": "all"
 }
