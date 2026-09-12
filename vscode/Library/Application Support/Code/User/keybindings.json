@@ -39,6 +39,12 @@
     },
     {
         "key": "cmd+r",
-        "command": "code-runner.run"
+        "command": "code-runner.run",
+        "when": "!notebookEditorFocused"
+    },
+    {
+        "key": "cmd+r",
+        "command": "notebook.cell.execute",
+        "when": "notebookEditorFocused"
     }
 ]
