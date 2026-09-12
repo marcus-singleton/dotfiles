@@ -15,5 +15,7 @@
     "terminal.integrated.suggest.enabled": true,
     "extensions.experimental.affinity": {
         "asvetliakov.vscode-neovim": 1
-    }
+    },
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.runInTerminal": true
 }

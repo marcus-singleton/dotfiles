@@ -32,5 +32,13 @@
     {
         "key": "ctrl+alt+cmd+enter",
         "command": "python.execInTerminal-icon"
+    },
+    {
+        "key": "cmd+r",
+        "command": "-workbench.action.reloadWindow"
+    },
+    {
+        "key": "cmd+r",
+        "command": "code-runner.run"
     }
 ]
